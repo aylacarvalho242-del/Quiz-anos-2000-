@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Pop Anos 2000! ✨</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        /* Estilos dos Anos 2000 com Glitter Rosa e Fonte de Videogame */
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        :root {
+            --cor-principal: #ff69b4; /* Rosa Choque (Hot Pink) */
+            --cor-secundaria: #00ffff; /* Ciano/Aqua (Cyber Blue) */
+            --cor-fundo: #f8c8dc; /* Rosa Claro */
+            --cor-texto: #333333;
+            --cor-borda: #ff1493; /* Rosa Profundo */
+        }
+
+        body {
+            font-family: 'Press Start 2P', cursive;
+            background-color: var(--cor-fundo);
+            /* Efeito de Glitter Rosa (usando CSS gradiente para simular) */
+            background-image: repeating-linear-gradient(
+                45deg,
+                var(--cor-fundo) 0%,
+                var(--cor-fundo) 10px,
+                var(--cor-principal) 10px,
+                var(--cor-principal) 11px
+            ),
+            repeating-linear-gradient(
+                -45deg,
+                var(--cor-fundo) 0%,
+                var(--cor-fundo) 5px,
+                var(--cor-secundaria) 5px,
+                var(--cor-secundaria) 6px
+            );
+            color: var(--cor-texto);
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.95); /* Quase Branco para destacar */
+            border: 5px solid var(--cor-borda);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 800px;
+            box-shadow: 10px 10px 0px var(--cor-principal), -10px -10px 0px var(--cor-secundaria);
+            margin-bottom: 20px;
+            width: 90%;
+        }
+
+        h1, h2 {
+            color: var(--cor-borda);
+            text-shadow: 3px 3px var(--cor-secundaria);
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+
+        .quiz-section {
+            text-align: left;
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: var(--cor-fundo);
+            border: 2px solid var(--cor-principal);
+            box-shadow: inset 0 0 5px var(--cor-borda);
+        }
+        
+        /* Estilo dos Botões - Interativo Anos 2000 */
+        .option-button, #start-quiz, #restart-quiz {
+            font-family: 'Press Start 2P', cursive;
+            background-color: var(--cor-principal);
+            color: white;
+            border: 4px solid var(--cor-secundaria);
+            padding: 15px 20px;
+            margin: 10px 0; /* Ajustado para centralizar melhor */
+            cursor: pointer;
+            border-radius: 8px;
+            box-shadow: 5px 5px 0px var(--cor-borda);
+            transition: all 0.1s ease;
+            text-transform: uppercase;
+            font-size: 0.7em; /* Menor para caber mais texto */
+            width: 95%; /* Ajuste para ter margem */
+            box-sizing: border-box;
+            display: block; /* Para ocupar a largura total do container */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .option-button:hover, #start-quiz:hover, #restart-quiz:hover {
+            background-color: var(--cor-borda);
+            box-shadow: 2px 2px 0px var(--cor-secundaria);
+            transform: translate(3px, 3px);
+        }
+
+        .option-button:active, #start-quiz:active, #restart-quiz:active {
+            background-color: var(--cor-principal);
+            box-shadow: none;
+            transform: translate(5px, 5px);
+        }
+        
+        #result-container {
+            margin-top: 20px;
+            padding: 20px;
+            border: 4px dashed var(--cor-secundaria);
+            background-color: var(--cor-fundo);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        #result-container h2 {
+            font-size: 1.5em;
+            color: var(--cor-principal);
+            text-shadow: 4px 4px var(--cor-borda);
+        }
+        
+        #artist-name {
+            color: var(--cor-borda);
+            font-size: 1.1em;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        #artist-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--cor-borda);
+            margin: 15px auto;
+            display: block;
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.7);
+        }
+        
+        #artist-description {
+            font-size: 0.7em;
+            line-height: 1.5;
+            text-align: justify;
+        }
+
+        .footer {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid var(--cor-borda);
+            width: 90%;
+            max-width: 800px;
+            font-size: 0.6em;
+            color: var(--cor-borda);
+        }
+        
+        .developer-info {
+            font-size: 0.5em;
+            margin-bottom: 15px;
+            color: var(--cor-texto);
+        }
+
+        /* Estilos do Contador e QR Code */
+        #metrics-container {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            border: 2px solid var(--cor-secundaria);
+            box-shadow: 3px 3px 0px var(--cor-principal);
+            width: 90%;
+            max-width: 800px;
+            font-size: 0.7em;
+        }
+
+        #qrcode {
+            margin: 10px auto;
+            padding: 10px;
+            background-color: white;
+            display: inline-block;
+            border: 3px solid var(--cor-principal);
+            border-radius: 5px;
+        }
+        
+        /* Utilitário para esconder e mostrar elementos */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>✨ Quiz Pop Anos 2000! ✨</h1>
+        <p>Responda às 7 perguntas e descubra qual ícone dos anos 2000 você seria!</p>
+        
+        <div class="developer-info">
+            Desenvolvido por **Ayla Carvalho**
+        </div>
+
+        <div id="start-screen">
+             <button id="start-quiz">INICIAR QUIZ</button>
+        </div>
+
+        <div id="quiz-content" class="quiz-section hidden">
+            </div>
+
+        <div id="result-container" class="hidden">
+            <h2>🎉 VOCÊ É... 🎉</h2>
+            <h3 id="artist-name"></h3>
+            <img id="artist-image" src="" alt="Artista Pop">
+            <p id="artist-description"></p>
+            <button id="restart-quiz">TENTAR NOVAMENTE</button>
+        </div>
+    </div>
+    
+    <div id="metrics-container" class="container">
+        <h2>📊 Métricas e Compartilhamento 📱</h2>
+        
+        <p style="margin-bottom: 5px;">Usos do Quiz (Neste Dispositivo): <span id="visit-counter">0</span></p>
+        
+        <p style="margin-top: 10px; color: var(--cor-principal);">Compartilhe o Quiz!</p>
+        <div id="qrcode"></div>
+        <p style="font-size: 0.6em; margin-top: 5px;">Aponte a câmera para acessar o quiz!</p>
+    </div>
+
+    <div class="footer">
+        <p>Feira de marketing 2025, Centro Universitário Barão de Mauá</p>
+    </div>
+
+    <script>
+        // Configuração das Perguntas e Sistema de Pontuação
+        // A pontuação agora é diretamente ligada ao ID dos artistas.
+        const questions = [
+            {
+                question: "1. No fim de semana, você prefere:",
+                options: [
+                    { text: "A. Passar o tempo compondo ou criando novas melodias.", scores: { 'BM': 2, 'AG': 1 } },
+                    { text: "B. Sair com os amigos para uma festa glamourosa e badalada.", scores: { 'PH': 2, 'RR': 1 } },
+                    { text: "C. Treinar pesado e focar na dieta e saúde.", scores: { 'CR': 2, 'JT': 1 } },
+                    { text: "D. Relaxar, dançar e curtir a vida de forma livre e espontânea.", scores: { 'BS': 2, 'CB': 1 } }
+                ]
+            },
+            {
+                question: "2. Qual é a sua atitude em relação à fama e aos holofotes?",
+                options: [
+                    { text: "A. Prefiro focar no meu trabalho e deixar minha arte falar por mim.", scores: { 'BM': 2, 'CB': 1 } },
+                    { text: "B. Adoro o glamour, aparecer e fazer parte de todas as festas.", scores: { 'PH': 2, 'AG': 1 } },
+                    { text: "C. Uso a fama para construir um império e ser o melhor no que faço.", scores: { 'CR': 2, 'BS': 1 } },
+                    { text: "D. A fama é uma plataforma para inspirar e ditar tendências globais.", scores: { 'RR': 2, 'JT': 1 } }
+                ]
+            },
+            {
+                question: "3. Qual estilo de música te atrai mais?",
+                options: [
+                    { text: "A. Baladas emocionantes e canções que mostram um grande alcance vocal.", scores: { 'AG': 2, 'BM': 1 } },
+                    { text: "B. R&B e Hip-Hop com letras fortes e atitude.", scores: { 'RR': 2, 'CB': 1 } },
+                    { text: "C. Pop dançante com muita coreografia e batidas marcantes.", scores: { 'JT': 2, 'BS': 1 } },
+                    { text: "D. Rock/Punk-Rock, que fala de liberdade e sentimentos profundos.", scores: { 'CB': 2, 'PH': 1 } }
+                ]
+            },
+            {
+                question: "4. Qual acessório de moda você não vive sem?",
+                options: [
+                    { text: "A. Um chapéu ou laço fofo, que complemente um visual feminino e moderno.", scores: { 'AG': 2, 'PH': 1 } },
+                    { text: "B. Algo luxuoso e de marca, que exiba sucesso e status.", scores: { 'CR': 2, 'RR': 1 } },
+                    { text: "C. Óculos de sol estilosos e um look que é pura tendência.", scores: { 'RR': 2, 'JT': 1 } },
+                    { text: "D. Uma camiseta velha e confortável, ou um boné surrado.", scores: { 'CB': 2, 'BS': 1 } }
+                ]
+            },
+            {
+                question: "5. Se você fosse um animal, qual seria?",
+                options: [
+                    { text: "A. Um cão leal e enérgico, sempre pronto para a próxima aventura.", scores: { 'BM': 2, 'CB': 1 } },
+                    { text: "B. Uma gata, misteriosa e sempre estilosa, com nove vidas.", scores: { 'PH': 2, 'RR': 1 } },
+                    { text: "C. Uma águia, focada e no topo, observando tudo.", scores: { 'CR': 2, 'JT': 1 } },
+                    { text: "D. Uma abelha, pequena mas com uma voz poderosa e muito trabalho em equipe.", scores: { 'AG': 2, 'BS': 1 } }
+                ]
+            },
+            {
+                question: "6. Qual é a sua maior ambição na vida?",
+                options: [
+                    { text: "A. Criar músicas que se tornem atemporais e toquem o coração das pessoas.", scores: { 'BM': 2, 'AG': 1 } },
+                    { text: "B. Viver uma vida de luxo, festas e ser o centro das atenções.", scores: { 'PH': 2, 'BS': 1 } },
+                    { text: "C. Ser reconhecido como o maior de todos os tempos na sua área.", scores: { 'CR': 2, 'JT': 1 } },
+                    { text: "D. Ter liberdade total para ser quem você é e expressar seus sentimentos.", scores: { 'CB': 2, 'RR': 1 } }
+                ]
+            },
+            {
+                question: "7. O que você faria se um plano não desse certo?",
+                options: [
+                    { text: "A. Faria uma música sobre a experiência e a transformaria em arte.", scores: { 'BM': 2, 'AG': 1 } },
+                    { text: "B. Transformaria o 'erro' em uma nova tendência de estilo e seguiria em frente.", scores: { 'RR': 2, 'PH': 1 } },
+                    { text: "C. Analisaria o erro, treinaria o dobro e voltaria mais forte.", scores: { 'CR': 2, 'JT': 1 } },
+                    { text: "D. Daria de ombros, pois o que importa é a jornada e a vibe positiva.", scores: { 'BS': 2, 'CB': 1 } }
+                ]
+            }
+        ];
+
+        // Mapeamento dos Artistas (ID: [Nome, Descrição, URL da Imagem - Imagens genéricas para funcionar offline])
+        const artists = {
+            'JT': { 
+                name: "Justin Timberlake", 
+                desc: "Você é um **Showman Carismático**! Habilidoso, versátil e com um talento que transita entre música e performance. Sua ambição é a excelência, e você trabalha duro para conquistar seu espaço, seja como pop star dançante, seja em outros projetos. Você tem o toque suave e a atitude urbana do R&B/Pop que dominou os anos 2000. Sua confiança é o seu maior trunfo.", 
+                img: "https://via.placeholder.com/180/000000/FFFFFF?text=JUSTIN+T" 
+            },
+            'RR': { 
+                name: "Rihanna", 
+                desc: "Você é a **Dona do Estilo e da Atitude**. Inovadora, audaciosa e sempre à frente das tendências. Você não se curva a padrões, cria os seus. Sua personalidade é forte, sua presença é magnética e você usa sua plataforma para empoderar. Seja na música ou nos negócios, você demonstra uma determinação que a transforma em um ícone global, misturando o pop com a atitude urbana do R&B.", 
+                img: "https://via.placeholder.com/180/999999/FFFFFF?text=RIHANNA" 
+            },
+            'BS': { 
+                name: "Britney Spears", 
+                desc: "Você é **Animado(a), Confiante e Cheio(a) de Energia**! Gosta de se divertir, dançar e curtir música, sendo a pessoa que ilumina qualquer ambiente com sua presença. Você é sociável e sempre sabe como animar qualquer grupo ou festa. Seu jeito vibrante e ousado se reflete no estilo Pop chiclete, nas coreografias e na forma como encara a vida: sempre com alegria e aquele toque de ousadia que todos admiram.", 
+                img: "https://via.placeholder.com/180/FF1493/FFFFFF?text=BRITNEY+S" 
+            },
+            'BM': { 
+                name: "Bruno Mars", 
+                desc: "Você é um **Mestre Músico Atemporal**. Sua alma é *old-school*, mas seu talento é atual. Você valoriza a qualidade e a composição de hits que transcendem gêneros. Sua personalidade é calorosa, seu trabalho é impecável e você tem uma capacidade rara de emocionar e fazer dançar ao mesmo tempo. Você é um talentoso multi-instrumentista que brilha pela sua arte e dedicação.", 
+                img: "https://via.placeholder.com/180/8B4513/FFFFFF?text=BRUNO+MARS" 
+            },
+            'CR': { 
+                name: "Cristiano Ronaldo", 
+                desc: "Você é um **Vencedor Incansável**. Sua personalidade é marcada por uma disciplina de ferro, foco inabalável e uma ambição que o leva ao topo. Você vive para a excelência e não aceita nada menos que o melhor. Você é competitivo(a), confiante e tem a mentalidade de um campeão. Seus resultados falam mais alto que qualquer coisa. O sucesso é sua meta e a dedicação é seu caminho.", 
+                img: "https://via.placeholder.com/180/008000/FFFFFF?text=CRISTIANO" 
+            },
+            'AG': { 
+                name: "Ariana Grande", 
+                desc: "Você é a **Diva Pop Poderosa e Versátil**. Sua voz é sua maior arma, e você a usa para transmitir emoção e técnica. Você é determinada(o), com uma estética marcante e uma habilidade de dominar as paradas. Embora goste de glamour, seu foco principal é o trabalho vocal. Você é a combinação perfeita entre o pop divertido e a força de uma vocalista clássica.", 
+                img: "https://via.placeholder.com/180/9932CC/FFFFFF?text=ARIANA+G" 
+            },
+            'CB': { 
+                name: "Chorão (Charlie Brown Jr.)", 
+                desc: "Você é o **Rebelde Autêntico e Sincero**. Sua alma é livre e você se move pela paixão e pelo skate/rock. Você odeia a hipocrisia e valoriza a verdade, a atitude e a amizade acima de tudo. Suas palavras são diretas, suas músicas são hinos de liberdade, e sua personalidade é a de alguém que vive intensamente, sem se importar com o que a sociedade espera. Você é 100% *skate or die*.", 
+                img: "https://via.placeholder.com/180/FFA500/000000?text=CHORAO" 
+            },
+            'PH': { 
+                name: "Paris Hilton", 
+                desc: "Você é a **It Girl do Glamour Absoluto**. Você é divertida(o), adora festas, moda e, claro, o luxo. Sua personalidade é efervescente, carismática e você nasceu para brilhar. Você é a personificação do estilo *Y2K* (anos 2000), com aquele toque de rosa, glitter e a certeza de que a vida é feita para ser *hot*. Você adora o centro das atenções e sabe como se manter relevante. *That's hot!*", 
+                img: "https://via.placeholder.com/180/FFC0CB/000000?text=PARIS+H" 
+            }
+        };
+
+        let currentQuestion = 0;
+        let scores = { 'JT': 0, 'RR': 0, 'BS': 0, 'BM': 0, 'CR': 0, 'AG': 0, 'CB': 0, 'PH': 0 };
+
+        const startScreen = document.getElementById('start-screen');
+        const startButton = document.getElementById('start-quiz');
+        const quizContent = document.getElementById('quiz-content');
+        const resultContainer = document.getElementById('result-container');
+        const restartButton = document.getElementById('restart-quiz');
+        const artistName = document.getElementById('artist-name');
+        const artistImage = document.getElementById('artist-image');
+        const artistDescription = document.getElementById('artist-description');
+        const visitCounterSpan = document.getElementById('visit-counter');
+        const qrcodeDiv = document.getElementById('qrcode');
+
+        // --- 1. Lógica do Contador de Visitas (LocalStorage) ---
+        function updateVisitCounter(increment = false) {
+            // Tenta obter a contagem salva, se não houver, começa com 0
+            let count = parseInt(localStorage.getItem('quizVisits')) || 0;
+            if (increment) {
+                 count++; // Incrementa SÓ ao iniciar o quiz (se for a primeira vez na sessão)
+                 localStorage.setItem('quizVisits', count);
+            }
+            visitCounterSpan.textContent = count;
+        }
+
+        // --- 2. Lógica do Quiz ---
+        function renderQuestion() {
+            if (currentQuestion < questions.length) {
+                const q = questions[currentQuestion];
+                
+                let html = `
+                    <div class="question">
+                        <p style="font-size: 0.9em; margin-bottom: 20px;">**PERGUNTA ${currentQuestion + 1} de ${questions.length}**<br>${q.question}</p>`;
+                
+                q.options.forEach((option, index) => {
+                    html += `
+                        <button class="option-button" data-scores='${JSON.stringify(option.scores)}'>
+                            ${option.text}
+                        </button>`;
+                });
+                
+                html += `</div>`;
+                quizContent.innerHTML = html;
+                
+                // Adiciona o evento de clique aos novos botões
+                document.querySelectorAll('.option-button').forEach(button => {
+                    button.addEventListener('click', handleAnswer);
+                });
+            } else {
+                showResult();
+            }
+        }
+
+        function handleAnswer(event) {
+            const button = event.target;
+            const optionScores = JSON.parse(button.getAttribute('data-scores'));
+            
+            // Adiciona a pontuação
+            for (const artistId in optionScores) {
+                scores[artistId] += optionScores[artistId];
+            }
+
+            // Desabilita botões da questão atual para evitar cliques duplos
+            document.querySelectorAll('.option-button').forEach(btn => btn.disabled = true);
+
+            // Avança para a próxima pergunta
+            currentQuestion++;
+            setTimeout(renderQuestion, 300); // Pequeno delay para efeito visual
+        }
+
+        function showResult() {
+            quizContent.classList.add('hidden');
+            resultContainer.classList.remove('hidden');
+
+            let highestScore = -1;
+            let resultArtistId = '';
+
+            // Encontra o artista com a maior pontuação (e aplica desempate aleatório)
+            for (const artistId in scores) {
+                if (scores[artistId] > highestScore) {
+                    highestScore = scores[artistId];
+                    resultArtistId = artistId;
+                }
+                // Desempate aleatório (50/50 chance se as pontuações forem iguais)
+                else if (scores[artistId] === highestScore && Math.random() < 0.5) {
+                    resultArtistId = artistId;
+                }
+            }
+
+            const result = artists[resultArtistId];
+            artistName.textContent = result.name;
+            artistDescription.innerHTML = `<p>${result.desc}</p>`;
+            artistImage.src = result.img;
+        }
+        
+        function resetQuiz() {
+            currentQuestion = 0;
+            scores = { 'JT': 0, 'RR': 0, 'BS': 0, 'BM': 0, 'CR': 0, 'AG': 0, 'CB': 0, 'PH': 0 };
+            resultContainer.classList.add('hidden');
+            quizContent.classList.remove('hidden');
+            renderQuestion();
+        }
+        
+        function initializeQuiz() {
+            startScreen.classList.add('hidden');
+            quizContent.classList.remove('hidden');
+            // Incrementa o contador local APENAS na primeira vez que o quiz é iniciado na sessão
+            updateVisitCounter(true); 
+            resetQuiz();
+        }
+
+        // --- 3. Lógica do QR Code ---
+        function generateQRCode(url) {
+            // Limpa o QR Code anterior (em caso de reinicialização)
+            qrcodeDiv.innerHTML = ''; 
+            new QRCode(qrcodeDiv, {
+                text: url,
+                width: 128,
+                height: 128,
+                colorDark : var(--cor-borda),
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.H
+            });
+        }
+        
+        // --- Inicialização ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // A URL padrão é a da página atual (window.location.href). 
+            // **IMPORTANTE:** Ao hospedar, você deve mudar para a URL pública do seu quiz!
+            const quizUrl = window.location.href; 
+            
+            // Exibe a contagem atual (sem incrementar)
+            updateVisitCounter(false); 
+            generateQRCode(quizUrl); 
+
+            startButton.addEventListener('click', initializeQuiz);
+            restartButton.addEventListener('click', resetQuiz);
+        });
+
+    </script>
+</body>
+</html>
